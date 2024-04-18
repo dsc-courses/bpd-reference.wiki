@@ -26,7 +26,7 @@ bpd-reference/
 | └── SeriesComponent.jsx        # Series component; reads the json
 ├── docs                 # Documentation markdowns; MOST OF THE WORK IS DONE HERE <-----------------IMPORTANT!
 │ ├── arrays-and-numpy   # Category of method/function
-│ │ ├── category.json    # json file for category; contains info of label, position, description
+│ │ ├── __category__.json    # json file for category; contains info of label, position, description
 │ │ └── arr[].md         # Page for arr[]
 ├── node_modules         # All node packages that the project depends on; DO NOT TOUCH
 ├── src                  # Contains additional source code
