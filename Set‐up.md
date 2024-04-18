@@ -3,13 +3,11 @@ Repository: https://github.com/m1nce/bpd-reference
 ## Before you start..
 It is highly recommended to use [GitHub Desktop](https://desktop.github.com/)! It gives a better environment in which we can see changes, push, fork, pull, and commit to a repository. Dealing with changes when your local repository is behind can be difficult because of the steps with troubleshooting (stashing, etc.), but GitHub Desktop provides a clean and understandable interface to deal with changes.
 
-**FOR NOW: be sure to send your GitHub username to me (Minchan) so I can set you as a collaborator on the repository!**
-
 ## Step 1: Setting up local device for development
 1. Set global Git username: `git config --global user.name "Your Name"`
 2. Set your global Git email: `git config --global user.email "your.email@example.com"`
 3. Install Node.js: [https://nodejs.org/en/download](https://nodejs.org/en/download)
-4. Clone the Repository: `git clone https://github.com/m1nce/bpd-reference.git`
+4. Clone the Repository: `git clone https://github.com/dsc-courses/bpd-reference.git`
 5. Navigate to the repository folder: `cd bpd-reference`
 6. Set Up the Repository: `npm install`
 7. Start the localhost development server: `npm run start`
@@ -26,7 +24,7 @@ bpd-reference/
 | └── SeriesComponent.jsx        # Series component; reads the json
 ├── docs                 # Documentation markdowns; MOST OF THE WORK IS DONE HERE <-----------------IMPORTANT!
 │ ├── arrays-and-numpy   # Category of method/function
-│ │ ├── __category__.json    # json file for category; contains info of label, position, description
+│ │ ├── category.json    # json file for category; contains info of label, position, description
 │ │ └── arr[].md         # Page for arr[]
 ├── node_modules         # All node packages that the project depends on; DO NOT TOUCH
 ├── src                  # Contains additional source code
