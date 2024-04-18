@@ -1,4 +1,4 @@
-Repository: https://github.com/m1nce/bpd-reference
+Repository: https://github.com/dsc-courses/bpd-reference
 
 ## Before you start..
 It is highly recommended to use [GitHub Desktop](https://desktop.github.com/)! It gives a better environment in which we can see changes, push, fork, pull, and commit to a repository. Dealing with changes when your local repository is behind can be difficult because of the steps with troubleshooting (stashing, etc.), but GitHub Desktop provides a clean and understandable interface to deal with changes.
