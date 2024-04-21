@@ -38,7 +38,7 @@ bpd-reference/
 As seen above, most of the work will actually be done in the bpd-reference/docs folder. Every page that is seen in the front-end is created using a .md file.
 
 ## Step 3: Understanding .md file structure
-Here's bpd-reference/docs/building-organizing/bpd.read_csv().md as an example:
+Here's `bpd-reference/docs/building-organizing/bpd.read_csv().md` as an example:
 ````md
 ---
 sidebar_position: 2                                                        <- position in this directory on the webpage
@@ -79,11 +79,15 @@ pets
 
 For the most part, nearly every .md file that will be deployed to the website will contain the same structure. If there is a need to create more functions/methods, copy and pasting a .md file from that same folder should provide a good template in what to do. To see changes on localhost:3000, make sure to save the file that has been worked on and reload the page to see the changes.
 
-If you need to insert a new DataFrame/Series:
-1. Turn the babypandas DataFrame/Series into a pandas DataFrame/Series.
-2. Run df.to_json(orient='split') on the DataFrame/Series you want to display.
-3. Copy and paste it into the DataFrameComponent.
-4. **(IF SERIES):** add extra key-value pair manually of "dtype":"[INSERT TYPE]" after the 'name' key-value pair.
+If you need to insert a new DataFrame:
+1. Turn the babypandas DataFrame into a usable json string (`df.to_df().to_json(orient='split')`
+2. Copy and paste it into the DataFrameComponent in the corresponding .md file. (e.g. `<DataFrameComponent data={“[INSERT JSON]”} />`)
+
+If you need to insert a new Series:
+1. Turn the babypandas Series into a pandas Series.
+2. Run Series.to_json(orient='split') on the Series you want to display.
+3. Copy and paste it into the SeriesComponent in the corresponding .md file. (e.g. `<SeriesComponent data={“[INSERT JSON]”} />`)
+4. Add extra key-value pair manually of "dtype":"[INSERT TYPE]" after the 'name' key-value pair. (Refer to the SeriesComponent example in `bpd-reference/docs/arrays-and-numpy/arr[].md`)
 
 ## Step 4: Deploying local changes to GitHub Pages
 1. Add, commit, and push changes to repository.
@@ -95,7 +99,7 @@ If you need to insert a new DataFrame/Series:
 
 3. Save the SSH key to GitHub:
 - After generating the key, add the public key to your GitHub account in the "SSH and GPG keys" section of your account settings.
-- Enter a title, keep the key type as Authentication Key, and paste your key you created in the above step (you can copy the key you created into your clipboard from the above step by typing this into Terminal: `pbcopy < ~/.ssh/id_rsa_github.pub`).
+- Enter a title, keep the key type as Authentication Key, and paste your key you created in the above step (you can copy the key you created into your clipboard from the above step by typing this into Terminal: `pbcopy < ~/.ssh/id_rsa_github.pub` or `pbcopy < ~/.ssh/id_rsa.pub`, depending on where you store your key).
 
 4. Go back to bpd-reference directory through Terminal.
 
