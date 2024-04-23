@@ -79,7 +79,9 @@ pets
                                | DataFrameComponent object that displays DataFrame from json
 ````
 
-For the most part, nearly every .md file that will be deployed to the website will contain the same structure. If there is a need to create more functions/methods, copy and pasting a .md file from that same folder should provide a good template in what to do. To see changes on localhost:3000, make sure to save the file that has been worked on and reload the page to see the changes.
+For the most part, nearly every .md file that will be deployed to the website will contain the same structure. If there is a need to create more functions/methods, copy and pasting a .md file from that same folder should provide a good template in what to do. 
+
+**⚠️⚠️To see changes on localhost:3000, make sure to save the file that has been worked on and reload the page to see the changes. Refer back to step 1's number 7 on running localhost.⚠️⚠️**
 
 If you need to insert a new DataFrame:
 1. Make sure you have `import DataFrameComponent from '../../components/DataFrameComponent.jsx';` at the top of the `.md` file.
