@@ -39,7 +39,7 @@ bpd-reference/
 
 As seen above, most of the work will actually be done in the bpd-reference/docs folder. Every page that is seen in the front-end is created using a .md file.
 
-## Step 3: Understanding .md file structure
+## Step 3: Making changes 🛠️
 Here's `bpd-reference/docs/building-organizing/bpd.read_csv().md` as an example:
 ````md
 ---
