@@ -3,6 +3,8 @@ Repository: https://github.com/dsc-courses/bpd-reference
 ## Before you start..
 It is highly recommended to use [GitHub Desktop](https://desktop.github.com/)! It gives a better environment in which we can see changes, push, fork, pull, and commit to a repository. Dealing with changes when your local repository is behind can be difficult because of the steps with troubleshooting (stashing, etc.), but GitHub Desktop provides a clean and understandable interface to deal with changes.
 
+In addition, be sure to pull the repository every time before you work on it (assuming it's already been cloned). There may have been changes that may have been added, even to the file you may be planning to work on (styling, direct code, etc.), so be sure to keep your local repo up to date!
+
 ## Step 1: Setting up local device for development
 1. Set global Git username: `git config --global user.name "Your Name"`
 2. Set your global Git email: `git config --global user.email "your.email@example.com"`
@@ -80,17 +82,23 @@ pets
 For the most part, nearly every .md file that will be deployed to the website will contain the same structure. If there is a need to create more functions/methods, copy and pasting a .md file from that same folder should provide a good template in what to do. To see changes on localhost:3000, make sure to save the file that has been worked on and reload the page to see the changes.
 
 If you need to insert a new DataFrame:
-1. Turn the babypandas DataFrame into a usable json string (`df.to_df().to_json(orient='split')`
-2. Copy and paste it into the DataFrameComponent in the corresponding .md file. (e.g. `<DataFrameComponent data={“[INSERT JSON]”} />`)
+1. Make sure you have `import DataFrameComponent from '../../components/DataFrameComponent.jsx';` at the top of the `.md` file.
+2. Turn the BabyPandas DataFrame into a usable json string. (Use the helper method defined in the notebook `df2json(df)` or `df.to_df().to_json(orient='split')`)
+3. Copy and paste it into the DataFrameComponent in the corresponding .md file. (e.g. `<DataFrameComponent data={“[INSERT JSON]”} />`)
 
 If you need to insert a new Series:
-1. Turn the babypandas Series into a pandas Series.
-2. Run Series.to_json(orient='split') on the Series you want to display.
+1. Make sure you have `import SeriesComponent from '../../components/SeriesComponent.jsx';` at the top of the `.md` file.
+2. Turn the BabyPandas Series into a pandas Series and run `Series.to_json(orient='split')` on the Series you want to display. (Or use the helper method defined in the notebook `s2json(Series, Series_name)`. `Series_name` refer to the column name while getting the series from a DataFrame `df.get(Series_name)`)
 3. Copy and paste it into the SeriesComponent in the corresponding .md file. (e.g. `<SeriesComponent data={“[INSERT JSON]”} />`)
 4. Add extra key-value pair manually of "dtype":"[INSERT TYPE]" after the 'name' key-value pair. (Refer to the SeriesComponent example in `bpd-reference/docs/arrays-and-numpy/arr[].md`)
 
 ## Step 4: Deploying local changes to GitHub Pages
+*Tip: Unless you are confident in your abilities with git, please use GitHub Desktop to deal with merging, stashing, pulling, pushing, and other conflicts you may deal with.*
+
 1. Add, commit, and push changes to repository.
+
+**⚠️⚠️IF YOU ALREADY HAVE AN SSH KEY, SKIP STEPS 2 AND 3⚠️⚠️**
+
 2. Create SSH Key:
 - In the home directory of Terminal (`cd`), make a new folder (`mkdir .ssh`).
 - To generate an SSH key pair: `ssh-keygen -t rsa -b 4096 -C "your_email.example.com"`
