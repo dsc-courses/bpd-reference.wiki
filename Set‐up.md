@@ -42,7 +42,7 @@ sidebar_position: 2                                                        <- po
 ---
 
 import DataFrameComponent from '@site/components/DataFrameComponent.jsx';  <- goes to site (bpd-reference), then to the specified path
-import '@/src/css/function.css';                                           
+import '@site/src/css/function.css';                                           
 import '@site/src/css/function.css';
 
 <code>bpd.read_csv(filepath)</code>                                        <- function we want to show - include the default parameters
